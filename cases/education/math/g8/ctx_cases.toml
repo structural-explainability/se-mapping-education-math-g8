@@ -1,0 +1,209 @@
+# ============================================================
+# Repo: se-mapping-education-math-g8
+# cases/education/math/g8/ctx_cases.toml
+# CTX regime cases grounded in cross-jurisdiction context artifacts.
+# Domain: education.math.g8
+# ============================================================
+
+# --- CCSS: same-jurisdiction decomposition ---
+# ctx.ccss.math.g8 covers US Grade 8 students.
+# It can be decomposed into EE (Expressions and Equations) + SP (Statistics and Probability)
+# sub-contexts while applying to the same student population.
+
+[[case]]
+id = "edu-math-g8-ctx-e-ccss-decomp-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:ctx.ccss.math.g8"
+description = """
+ctx.ccss.math.g8 decomposed into CCSS.Math.G8.EE + CCSS.Math.G8.SP sub-contexts
+still applies to the same US Grade 8 student population.
+"""
+candidate_regime = "CTX-E"
+transformations = ["decomposition"]
+notes = "Extensional identity survives decomposition: same student population, changed domain structure."
+[[case.expected]]
+after = "decomposition"
+regime = "CTX-E"
+outcome = "PRS"
+
+[[case]]
+id = "edu-math-g8-ctx-s-ccss-decomp-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:ctx.ccss.math.g8"
+description = """
+ctx.ccss.math.g8 decomposed into CCSS.Math.G8.EE + CCSS.Math.G8.SP sub-contexts
+is no longer the same structural organization as the unified Grade 8 standards context.
+"""
+candidate_regime = "CTX-S"
+transformations = ["decomposition"]
+notes = "Structural identity breaks under decomposition: organization changed from unified to domain-split."
+[[case.expected]]
+after = "decomposition"
+regime = "CTX-S"
+outcome = "BRK"
+
+# --- Finland: grade-band decomposition ---
+# ctx.finland.math.lower_secondary covers grades 7-9 as a single block.
+# Decomposition into per-grade sub-contexts preserves which students are covered
+# (every student in grades 7-9) while altering the structural organization.
+# The grade 8 sub-context produced by decomposition overlaps with ctx.ccss.math.g8
+# in applicability but is not identical — Finnish grade 8 competence targets
+# are defined at the end of grade 9, not grade 8.
+
+[[case]]
+id = "edu-math-g8-ctx-e-finland-decomp-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:ctx.finland.math.lower_secondary"
+description = """
+ctx.finland.math.lower_secondary (grades 7-9) decomposed into per-grade sub-contexts
+still applies to the same set of lower secondary students.
+"""
+candidate_regime = "CTX-E"
+transformations = ["decomposition"]
+notes = "Extensional identity survives: same student population across the grade band."
+[[case.expected]]
+after = "decomposition"
+regime = "CTX-E"
+outcome = "PRS"
+
+[[case]]
+id = "edu-math-g8-ctx-s-finland-decomp-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:ctx.finland.math.lower_secondary"
+description = """
+ctx.finland.math.lower_secondary decomposed into per-grade sub-contexts is no longer
+the same structural organization. Finnish competence targets are defined for end of
+grade 9; per-grade decomposition imposes a structure the original context does not have.
+"""
+candidate_regime = "CTX-S"
+transformations = ["decomposition"]
+notes = "Structural identity breaks: decomposition imposes grade-level structure not present in the original."
+[[case.expected]]
+after = "decomposition"
+regime = "CTX-S"
+outcome = "BRK"
+
+# --- Norway: overlapping grade-band decomposition ---
+# ctx.nor.math.lower_secondary covers grades 8-10.
+# This is the most pressured CTX-E case: decomposition into per-grade sub-contexts
+# produces a grade 8 sub-context, but Norwegian competence aims are specified at
+# end of year 10. The grade 8 sub-context is a structural artifact of decomposition,
+# not a natural unit in the original framework.
+# CTX-E: the full grades 8-10 population is preserved across decomposition.
+# CTX-S: the structural organization changes — and more sharply than Finland,
+# because the decomposition cuts across a unit (end-of-year-10 targets) that
+# the source framework treats as indivisible.
+
+[[case]]
+id = "edu-math-g8-ctx-e-norway-decomp-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:ctx.nor.math.lower_secondary"
+description = """
+ctx.nor.math.lower_secondary (grades 8-10) decomposed into per-grade sub-contexts
+still applies to the same set of lower secondary students.
+"""
+candidate_regime = "CTX-E"
+transformations = ["decomposition"]
+notes = "Extensional identity survives: same student population across the grade band."
+[[case.expected]]
+after = "decomposition"
+regime = "CTX-E"
+outcome = "PRS"
+
+[[case]]
+id = "edu-math-g8-ctx-s-norway-decomp-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:ctx.nor.math.lower_secondary"
+description = """
+ctx.nor.math.lower_secondary decomposed into per-grade sub-contexts is no longer
+the same structural organization. Norwegian competence aims are specified at end
+of year 10; per-grade decomposition cuts across an indivisible structural unit.
+This is a sharper structural break than the Finland case.
+"""
+candidate_regime = "CTX-S"
+transformations = ["decomposition"]
+notes = "Structural identity breaks: decomposition severs end-of-year-10 competence aims from their structural unit."
+[[case.expected]]
+after = "decomposition"
+regime = "CTX-S"
+outcome = "BRK"
+
+# --- PISA: age-band decomposition ---
+# ctx.pisa.math.age15 is age-banded (15-year-olds), not grade-banded.
+# Decomposition into content category sub-contexts (Uncertainty and Data,
+# Change and Relationships, Space and Shape, Quantity) preserves which
+# students are assessed while altering structural organization.
+# Note: PISA's age-band basis means extensional overlap with grade-banded
+# contexts is approximate, not exact. This is the first case where
+# CTX-E identity holds within the PISA framework but would be contested
+# in cross-framework comparison.
+
+[[case]]
+id = "edu-math-g8-ctx-e-pisa-decomp-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:ctx.pisa.math.age15"
+description = """
+ctx.pisa.math.age15 decomposed into content category sub-contexts
+(Uncertainty and Data, Change and Relationships, Space and Shape, Quantity)
+still applies to the same population of 15-year-old students.
+"""
+candidate_regime = "CTX-E"
+transformations = ["decomposition"]
+notes = "Extensional identity survives within PISA: same age-15 population, changed content structure."
+[[case.expected]]
+after = "decomposition"
+regime = "CTX-E"
+outcome = "PRS"
+
+[[case]]
+id = "edu-math-g8-ctx-s-pisa-decomp-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:ctx.pisa.math.age15"
+description = """
+ctx.pisa.math.age15 decomposed into content category sub-contexts is no longer
+the same structural organization as the unified PISA mathematics framework.
+"""
+candidate_regime = "CTX-S"
+transformations = ["decomposition"]
+notes = "Structural identity breaks: content category decomposition changes the organizational structure."
+[[case.expected]]
+after = "decomposition"
+regime = "CTX-S"
+outcome = "BRK"
+
+# --- Singapore: national curriculum decomposition ---
+# ctx.singapore.math.secondary2 is a national curriculum context for Secondary 2 (Grade 8).
+# Decomposition into topic sub-contexts (statistics, algebra, geometry) preserves
+# the student population while altering structure.
+
+[[case]]
+id = "edu-math-g8-ctx-e-singapore-decomp-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:ctx.singapore.math.secondary2"
+description = """
+ctx.singapore.math.secondary2 decomposed into topic sub-contexts
+(statistics, algebra, geometry) still applies to the same Secondary 2 student population.
+"""
+candidate_regime = "CTX-E"
+transformations = ["decomposition"]
+notes = "Extensional identity survives: same Secondary 2 population, changed topic structure."
+[[case.expected]]
+after = "decomposition"
+regime = "CTX-E"
+outcome = "PRS"
+
+[[case]]
+id = "edu-math-g8-ctx-s-singapore-decomp-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:ctx.singapore.math.secondary2"
+description = """
+ctx.singapore.math.secondary2 decomposed into topic sub-contexts is no longer
+the same structural organization as the unified Secondary 2 mathematics syllabus.
+"""
+candidate_regime = "CTX-S"
+transformations = ["decomposition"]
+notes = "Structural identity breaks: topic decomposition changes the organizational structure."
+[[case.expected]]
+after = "decomposition"
+regime = "CTX-S"
+outcome = "BRK"

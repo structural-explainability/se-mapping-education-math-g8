@@ -4,10 +4,10 @@
 
 schema = "se-manifest-2"
 
-# === Identity ===
+# === Repository Identity ===
 
 [meta]
-name = "se-mapping-education-math-g8"
+name = { repo = "se-mapping-education-math-g8", kind = "semantic", version = "main" }
 org = "structural-explainability"
 status = "active"
 version = "0.1.0"
@@ -16,17 +16,19 @@ version = "0.1.0"
 class = "mapping"
 summary = "Grade 8 mathematics pilot mappings for linear equations and statistics."
 
-# === Structural contract ===
+# === Dependency Declarations ===
 
 [depends]
 required = [
-  "se-constitution",
-  "se-kernel",
-  "se-mapspec",
-  "se-mapping-education",
-  "se-mapping-education-math",
+  { repo = "se-constitution", kind = "semantic", version = "main" },
+  { repo = { repo = "se-kernel", kind = "semantic", version = "main" }, kind = "semantic", version = "main" },
+  { repo = { repo = "se-mapspec", kind = "semantic", version = "main" }, kind = "semantic", version = "main" },
+  { repo = { repo = "se-mapping-education", kind = "semantic", version = "main" }, kind = "semantic", version = "main" },
+  { repo = { repo = "se-mapping-education-math", kind = "semantic", version = "main" }, kind = "semantic", version = "main" },
 ]
 optional = []
+
+# === Provided Artifacts ===
 
 [provides]
 artifacts = [
@@ -36,6 +38,8 @@ artifacts = [
   "coverage-matrix",
   "validation-reports",
 ]
+
+# === Scope ===
 
 [scope]
 subject = "mathematics"

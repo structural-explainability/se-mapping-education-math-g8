@@ -1,4 +1,5 @@
 # ============================================================
+# Repo: se-mapping-education-math-g8
 # cases/education/math/g8/cases.toml
 # Regime stress-test cases grounded in se-mapping-education-math-g8 artifacts.
 # Domain: education.math.g8
@@ -138,3 +139,169 @@ notes = "Second NOR-C case from the LinearEquations alignment cluster."
 after = "nor_reorg"
 regime = "NOR-C"
 outcome = "PRS"
+
+# --- OBL: obligation-bearing entity (unsplit, all families INH) ---
+# A student obligation to demonstrate proficiency in a standard.
+# OBL identity is not acted on by BF, decomposition, or nor_reorg.
+
+[[case]]
+id = "edu-math-g8-obl-bf-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:nor.math.g8.solve_linear_eq_one_var"
+description = """
+A student obligation to demonstrate proficiency in nor.math.g8.solve_linear_eq_one_var.
+Branching the standard into notational variants does not act on the obligation-bearing role.
+"""
+candidate_regime = "OBL"
+transformations = ["BF"]
+notes = "INH: branching does not operate on obligation-bearing identity criteria."
+[[case.expected]]
+after = "BF"
+regime = "OBL"
+outcome = "INH"
+
+[[case]]
+id = "edu-math-g8-obl-decomp-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:nor.math.g8.solve_linear_eq_one_var"
+description = """
+A student obligation to demonstrate proficiency in nor.math.g8.solve_linear_eq_one_var.
+Decomposing the standard into sub-objectives does not act on the obligation-bearing role.
+"""
+candidate_regime = "OBL"
+transformations = ["decomposition"]
+notes = "INH: decomposition does not operate on obligation-bearing identity criteria."
+[[case.expected]]
+after = "decomposition"
+regime = "OBL"
+outcome = "INH"
+
+[[case]]
+id = "edu-math-g8-obl-nor-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:nor.math.g8.solve_linear_eq_one_var"
+description = """
+A student obligation to demonstrate proficiency in nor.math.g8.solve_linear_eq_one_var.
+Reorganizing the normative structure does not alter which entity bears the obligation.
+"""
+candidate_regime = "OBL"
+transformations = ["nor_reorg"]
+notes = "INH: normative reorganization does not operate on obligation-bearing identity criteria."
+[[case.expected]]
+after = "nor_reorg"
+regime = "OBL"
+outcome = "INH"
+
+# --- OCC: time-indexed occurrence (unsplit, all families INH) ---
+# A NAEP Grade 8 mathematics assessment administration event.
+# OCC identity is not acted on by BF, decomposition, or nor_reorg.
+
+[[case]]
+id = "edu-math-g8-occ-bf-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:ctx.naep.math.g8"
+description = """
+A NAEP Grade 8 mathematics assessment administration event.
+Branching the assessment framework into notational variants does not act on
+the time-indexed occurrence of the assessment event itself.
+"""
+candidate_regime = "OCC"
+transformations = ["BF"]
+notes = "INH: branching does not operate on time-indexed occurrence identity criteria."
+[[case.expected]]
+after = "BF"
+regime = "OCC"
+outcome = "INH"
+
+[[case]]
+id = "edu-math-g8-occ-decomp-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:ctx.naep.math.g8"
+description = """
+A NAEP Grade 8 mathematics assessment administration event.
+Decomposing the assessment framework into sub-contexts does not act on
+the time-indexed occurrence of the assessment event itself.
+"""
+candidate_regime = "OCC"
+transformations = ["decomposition"]
+notes = "INH: decomposition does not operate on time-indexed occurrence identity criteria."
+[[case.expected]]
+after = "decomposition"
+regime = "OCC"
+outcome = "INH"
+
+[[case]]
+id = "edu-math-g8-occ-nor-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:ctx.naep.math.g8"
+description = """
+A NAEP Grade 8 mathematics assessment administration event.
+Reorganizing the normative structure governing the assessment does not alter
+the time-indexed occurrence of the event itself.
+"""
+candidate_regime = "OCC"
+transformations = ["nor_reorg"]
+notes = "INH: normative reorganization does not operate on time-indexed occurrence identity criteria."
+[[case.expected]]
+after = "nor_reorg"
+regime = "OCC"
+outcome = "INH"
+
+# --- REC: descriptive record (unsplit, all families INH) ---
+# The alignment record mapping NAEP.Math.G8.Algebra.LinearEquations to
+# nor.math.g8.solve_linear_eq_one_var (confidence 0.90, overlaps).
+# REC identity is not acted on by BF, decomposition, or nor_reorg.
+
+[[case]]
+id = "edu-math-g8-rec-bf-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:NAEP.Math.G8.Algebra.LinearEquations"
+description = """
+The alignment record mapping NAEP.Math.G8.Algebra.LinearEquations to
+nor.math.g8.solve_linear_eq_one_var.
+Branching the source standard into notational variants does not act on
+the descriptive record of the alignment itself.
+"""
+candidate_regime = "REC"
+transformations = ["BF"]
+notes = "INH: branching does not operate on descriptive record identity criteria."
+[[case.expected]]
+after = "BF"
+regime = "REC"
+outcome = "INH"
+
+[[case]]
+id = "edu-math-g8-rec-decomp-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:NAEP.Math.G8.Algebra.LinearEquations"
+description = """
+The alignment record mapping NAEP.Math.G8.Algebra.LinearEquations to
+nor.math.g8.solve_linear_eq_one_var.
+Decomposing the applicability context does not act on
+the descriptive record of the alignment itself.
+"""
+candidate_regime = "REC"
+transformations = ["decomposition"]
+notes = "INH: decomposition does not operate on descriptive record identity criteria."
+[[case.expected]]
+after = "decomposition"
+regime = "REC"
+outcome = "INH"
+
+[[case]]
+id = "edu-math-g8-rec-nor-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:NAEP.Math.G8.Algebra.LinearEquations"
+description = """
+The alignment record mapping NAEP.Math.G8.Algebra.LinearEquations to
+nor.math.g8.solve_linear_eq_one_var.
+Reorganizing the normative structure of the target standard does not alter
+what the alignment record describes.
+"""
+candidate_regime = "REC"
+transformations = ["nor_reorg"]
+notes = "INH: normative reorganization does not operate on descriptive record identity criteria."
+[[case.expected]]
+after = "nor_reorg"
+regime = "REC"
+outcome = "INH"

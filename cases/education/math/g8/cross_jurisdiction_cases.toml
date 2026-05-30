@@ -1,0 +1,263 @@
+# ============================================================
+# Repo: se-mapping-education-math-g8
+# cases/education/math/g8/cross_jurisdiction_cases.toml
+# Cross-jurisdiction ENR and NOR cases.
+# Domain: education.math.g8
+# ============================================================
+
+# --- Cross-jurisdiction ENR: same locus, different national artifacts ---
+# SG.Math.Secondary2.Algebra.LinearEquations (equivalent, 0.90) and
+# NOR.Math.LowerSecondary.Algebra.Equations (overlaps, 0.80) both map to
+# nor.math.g8.solve_linear_eq_one_var.
+# Under ENR-L: both refer to the same mathematical locus.
+# Under ENR-I: they are distinct artifacts from distinct national curricula.
+# This is the first case where branching produces objects from different frameworks.
+
+[[case]]
+id = "edu-math-g8-enr-l-cross-sg-nor-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:SG.Math.Secondary2.Algebra.LinearEquations"
+description = """
+SG.Math.Secondary2.Algebra.LinearEquations (Singapore) and
+NOR.Math.LowerSecondary.Algebra.Equations (Norway) both map to
+nor.math.g8.solve_linear_eq_one_var. Under ENR-L they refer to the
+same mathematical locus despite being distinct national curriculum artifacts.
+Branching does not break locus identity across frameworks.
+"""
+candidate_regime = "ENR-L"
+transformations = ["BF"]
+notes = """
+First cross-jurisdiction ENR-L case. Singapore relation = equivalent (0.90);
+Norway relation = overlaps (0.80). Confidence difference does not affect locus identity.
+"""
+[[case.expected]]
+after = "BF"
+regime = "ENR-L"
+outcome = "PRS"
+
+[[case]]
+id = "edu-math-g8-enr-i-cross-sg-nor-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:SG.Math.Secondary2.Algebra.LinearEquations"
+description = """
+SG.Math.Secondary2.Algebra.LinearEquations (Singapore) and
+NOR.Math.LowerSecondary.Algebra.Equations (Norway) are distinct artifacts
+from distinct national curricula. Branching produces objects with different
+provenance, confidence levels, and relation types. Artifact identity breaks.
+"""
+candidate_regime = "ENR-I"
+transformations = ["BF"]
+notes = """
+First cross-jurisdiction ENR-I case. Singapore and Norway artifacts are
+structurally distinct even when they refer to the same locus.
+"""
+[[case.expected]]
+after = "BF"
+regime = "ENR-I"
+outcome = "BRK"
+
+# Finland cross-jurisdiction ENR
+[[case]]
+id = "edu-math-g8-enr-l-cross-fi-sg-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:FI.Math.LowerSecondary.Algebra.LinearEquations"
+description = """
+FI.Math.LowerSecondary.Algebra.LinearEquations (Finland, overlaps, 0.85) and
+SG.Math.Secondary2.Algebra.LinearEquations (Singapore, equivalent, 0.90) both
+map to nor.math.g8.solve_linear_eq_one_var. Under ENR-L they refer to the
+same mathematical locus across frameworks.
+"""
+candidate_regime = "ENR-L"
+transformations = ["BF"]
+notes = "Cross-jurisdiction ENR-L: Finland vs Singapore. Confidence gap (0.85 vs 0.90) does not affect locus identity."
+[[case.expected]]
+after = "BF"
+regime = "ENR-L"
+outcome = "PRS"
+
+[[case]]
+id = "edu-math-g8-enr-i-cross-fi-sg-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:FI.Math.LowerSecondary.Algebra.LinearEquations"
+description = """
+FI.Math.LowerSecondary.Algebra.LinearEquations and
+SG.Math.Secondary2.Algebra.LinearEquations are distinct national curriculum
+artifacts. Branching produces distinct objects.
+"""
+candidate_regime = "ENR-I"
+transformations = ["BF"]
+notes = "Cross-jurisdiction ENR-I: Finland vs Singapore. Distinct artifacts despite shared locus."
+[[case.expected]]
+after = "BF"
+regime = "ENR-I"
+outcome = "BRK"
+
+# --- NOR: new statistics targets ---
+# nor.math.g8.describe_variability, nor.math.g8.compute_simple_probability,
+# nor.math.g8.compare_distributions have not been tested yet.
+
+[[case]]
+id = "edu-math-g8-nor-c-describe-variability-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:nor.math.g8.describe_variability"
+description = """
+nor.math.g8.describe_variability reorganized to make spread measures
+(range, IQR, mean absolute deviation) explicit as sub-objectives
+preserves what the standard requires of students.
+"""
+candidate_regime = "NOR-C"
+transformations = ["nor_reorg"]
+notes = "NOR-C: content identity survives reorganization of describe_variability into sub-objectives."
+[[case.expected]]
+after = "nor_reorg"
+regime = "NOR-C"
+outcome = "PRS"
+
+[[case]]
+id = "edu-math-g8-nor-s-describe-variability-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:nor.math.g8.describe_variability"
+description = """
+nor.math.g8.describe_variability reorganized into sub-objectives
+is no longer the same structural form as the original single standard.
+"""
+candidate_regime = "NOR-S"
+transformations = ["nor_reorg"]
+notes = "NOR-S: structural identity breaks under reorganization of describe_variability."
+[[case.expected]]
+after = "nor_reorg"
+regime = "NOR-S"
+outcome = "BRK"
+
+[[case]]
+id = "edu-math-g8-nor-c-compute-probability-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:nor.math.g8.compute_simple_probability"
+description = """
+nor.math.g8.compute_simple_probability reorganized to make sample space
+enumeration and event definition explicit preserves what the standard requires.
+"""
+candidate_regime = "NOR-C"
+transformations = ["nor_reorg"]
+notes = "NOR-C: content identity survives reorganization of compute_simple_probability."
+[[case.expected]]
+after = "nor_reorg"
+regime = "NOR-C"
+outcome = "PRS"
+
+[[case]]
+id = "edu-math-g8-nor-s-compute-probability-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:nor.math.g8.compute_simple_probability"
+description = """
+nor.math.g8.compute_simple_probability reorganized into sub-objectives
+is no longer the same structural form as the original single standard.
+"""
+candidate_regime = "NOR-S"
+transformations = ["nor_reorg"]
+notes = "NOR-S: structural identity breaks under reorganization of compute_simple_probability."
+[[case.expected]]
+after = "nor_reorg"
+regime = "NOR-S"
+outcome = "BRK"
+
+# --- PISA one-to-many: structural pressure case ---
+# PISA.Math.UncertaintyAndData maps to three NOR targets simultaneously:
+# nor.math.g8.interpret_data_display (0.80)
+# nor.math.g8.compare_distributions (0.75)
+# nor.math.g8.compute_simple_probability (0.70)
+# This tests whether NOR identity holds when a single source maps to multiple targets.
+# Under NOR-C: each target's content identity is evaluated independently.
+# Under NOR-S: each target's structural organization is evaluated independently.
+# The one-to-many relation is a property of the alignment, not of the NOR regime.
+
+[[case]]
+id = "edu-math-g8-nor-c-pisa-uncertainty-interpret-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:PISA.Math.UncertaintyAndData"
+description = """
+nor.math.g8.interpret_data_display (one of three NOR targets of
+PISA.Math.UncertaintyAndData) reorganized into sub-objectives
+preserves what the standard requires. The one-to-many alignment
+does not affect NOR-C evaluation of this target.
+"""
+candidate_regime = "NOR-C"
+transformations = ["nor_reorg"]
+notes = "NOR-C in one-to-many context: content identity of interpret_data_display is independent of the alignment cardinality."
+[[case.expected]]
+after = "nor_reorg"
+regime = "NOR-C"
+outcome = "PRS"
+
+[[case]]
+id = "edu-math-g8-nor-c-pisa-uncertainty-compare-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:PISA.Math.UncertaintyAndData"
+description = """
+nor.math.g8.compare_distributions (one of three NOR targets of
+PISA.Math.UncertaintyAndData) reorganized into sub-objectives
+preserves what the standard requires.
+"""
+candidate_regime = "NOR-C"
+transformations = ["nor_reorg"]
+notes = "NOR-C in one-to-many context: content identity of compare_distributions is independent of alignment cardinality."
+[[case.expected]]
+after = "nor_reorg"
+regime = "NOR-C"
+outcome = "PRS"
+
+[[case]]
+id = "edu-math-g8-nor-c-pisa-uncertainty-probability-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:PISA.Math.UncertaintyAndData"
+description = """
+nor.math.g8.compute_simple_probability (one of three NOR targets of
+PISA.Math.UncertaintyAndData) reorganized into sub-objectives
+preserves what the standard requires.
+"""
+candidate_regime = "NOR-C"
+transformations = ["nor_reorg"]
+notes = "NOR-C in one-to-many context: content identity of compute_simple_probability is independent of alignment cardinality."
+[[case.expected]]
+after = "nor_reorg"
+regime = "NOR-C"
+outcome = "PRS"
+
+# --- Singapore high-confidence equivalence: NOR boundary case ---
+# Singapore has equivalent relation (0.90) for statistics vs overlaps for other jurisdictions.
+# Tests whether high-confidence equivalence affects NOR identity — it should not,
+# because NOR regime tracks content/structure, not alignment confidence.
+
+[[case]]
+id = "edu-math-g8-nor-c-sg-compute-mean-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:SG.Math.Secondary2.Statistics.MeanMedianMode"
+description = """
+nor.math.g8.compute_mean (Singapore alignment: equivalent, 0.90) reorganized
+to make calculation procedure explicit preserves what the standard requires.
+High-confidence equivalence relation does not affect NOR-C evaluation.
+"""
+candidate_regime = "NOR-C"
+transformations = ["nor_reorg"]
+notes = "NOR-C boundary: equivalent relation at 0.90 confidence. Confidence does not enter NOR regime evaluation."
+[[case.expected]]
+after = "nor_reorg"
+regime = "NOR-C"
+outcome = "PRS"
+
+[[case]]
+id = "edu-math-g8-nor-s-sg-compute-mean-001"
+domain = "education.math.g8"
+source = "se-mapping-education-math-g8:SG.Math.Secondary2.Statistics.MeanMedianMode"
+description = """
+nor.math.g8.compute_mean reorganized into sub-objectives is no longer
+the same structural form, regardless of the high-confidence equivalence
+of the Singapore source alignment.
+"""
+candidate_regime = "NOR-S"
+transformations = ["nor_reorg"]
+notes = "NOR-S boundary: structural identity breaks regardless of alignment confidence level."
+[[case.expected]]
+after = "nor_reorg"
+regime = "NOR-S"
+outcome = "BRK"

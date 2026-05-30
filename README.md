@@ -84,12 +84,10 @@ Observed characteristics:
 
 ### In a machine terminal
 
-After you get a copy of this repo in your own GitHub account,
-open a machine terminal in `Repos` or where you want the project:
+Open a machine terminal where you want the project:
 
 ```shell
-# Replace username with YOUR GitHub username.
-git clone https://github.com/username/se-mapping-education-math-g8
+git clone https://github.com/structural-explainability/se-mapping-education-math-g8
 
 cd se-mapping-education-math-g8
 code .
@@ -114,6 +112,7 @@ uvx pre-commit run --all-files
 uv run python -m se_mapping_education_math_g8 sort
 uv run python -m se_mapping_education_math_g8 validate
 uv run python -m se_mapping_education_math_g8 matrix
+
 uv run python -m se_mapping_education_math_g8 verify-regimes
 
 # do chores
